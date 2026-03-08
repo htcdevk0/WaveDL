@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=WaveDL
+Comment=Internet video downloader
+Exec=wavedl
+Icon=wavedl
+Terminal=false
+Type=Application
+Categories=Network;Utility;
+StartupNotify=true
