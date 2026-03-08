@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#070b16" />
+      <stop offset="100%" stop-color="#102a43" />
+    </linearGradient>
+
+    <linearGradient id="sunGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#2563eb" />
+    </linearGradient>
+
+    <linearGradient id="wave1Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e3a8a" />
+    </linearGradient>
+
+    <linearGradient id="wave2Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f2f57" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+
+    <linearGradient id="wave3Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0369a1" />
+      <stop offset="100%" stop-color="#0ea5e9" />
+    </linearGradient>
+
+    <linearGradient id="wave4Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0891b2" />
+      <stop offset="100%" stop-color="#22d3ee" />
+    </linearGradient>
+
+    <linearGradient id="wave5Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22c55e" />
+      <stop offset="100%" stop-color="#99f6e4" />
+    </linearGradient>
+
+    <clipPath id="circleClip">
+      <circle cx="400" cy="400" r="380" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#circleClip)">
+    <rect width="800" height="800" fill="url(#skyGrad)" />
+
+    <circle cx="540" cy="260" r="190" fill="url(#sunGrad)" opacity="0.12" />
+    <circle cx="540" cy="260" r="165" fill="url(#sunGrad)" opacity="0.22" />
+    <circle cx="540" cy="260" r="132" fill="url(#sunGrad)" />
+
+    <circle cx="612" cy="178" r="8" fill="#dbeafe" opacity="0.8" />
+    <circle cx="640" cy="152" r="5" fill="#dbeafe" opacity="0.65" />
+    <circle cx="668" cy="184" r="4" fill="#dbeafe" opacity="0.55" />
+
+    <path d="M -50 392 C 150 392, 300 126, 550 252 C 700 328, 800 306, 850 306 L 850 850 L -50 850 Z" fill="url(#wave1Grad)" />
+    <path d="M -50 474 C 150 474, 280 206, 520 324 C 680 404, 800 368, 850 368 L 850 850 L -50 850 Z" fill="url(#wave2Grad)" />
+    <path d="M -50 556 C 120 556, 240 290, 480 404 C 650 486, 800 448, 850 448 L 850 850 L -50 850 Z" fill="url(#wave3Grad)" />
+    <path d="M -50 638 C 100 638, 200 372, 440 486 C 600 566, 800 528, 850 528 L 850 850 L -50 850 Z" fill="url(#wave4Grad)" />
+    <path d="M -50 720 C 80 720, 160 454, 400 566 C 580 646, 800 608, 850 608 L 850 850 L -50 850 Z" fill="url(#wave5Grad)" />
+
+    <circle cx="274" cy="404" r="8" fill="#ccfbf1" opacity="0.9" />
+    <circle cx="306" cy="382" r="5" fill="#ccfbf1" opacity="0.8" />
+    <circle cx="246" cy="434" r="10" fill="#ccfbf1" opacity="0.88" />
+    <circle cx="226" cy="418" r="4" fill="#67e8f9" opacity="0.82" />
+    <circle cx="268" cy="450" r="6" fill="#22d3ee" opacity="0.9" />
+    <circle cx="338" cy="414" r="3" fill="#67e8f9" opacity="0.72" />
+    <circle cx="188" cy="466" r="12" fill="#ccfbf1" opacity="0.8" />
+    <circle cx="158" cy="488" r="6" fill="#67e8f9" opacity="0.9" />
+  </g>
+</svg>
