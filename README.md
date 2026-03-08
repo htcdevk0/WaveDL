@@ -1,6 +1,6 @@
 # WaveDL <img src="misc/logo.svg" height="32" style="vertical-align: middle;">  
 
-Version: v1.0.0
+Version: v1.1.0
 
 WaveDL is a free and open-source internet video downloader that allows users to download videos and extract audio from supported platforms.  
 It is designed to be simple, lightweight, and efficient, providing a clean interface for downloading media content.

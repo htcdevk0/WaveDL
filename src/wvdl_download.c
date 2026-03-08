@@ -26,7 +26,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
- // Version 1.0.0
+ // Version 1.1.0
 
 static gboolean resolution_exists(const WvdlFormatList *list, const char *resolution)
 {

@@ -1,5 +1,6 @@
-#include "wvdl_api.h"
-#include "wvdl_download.h"
+#include <wvdl_api.h>
+#include <wvdl_download.h>
+#include <wvdl_version.h>
 
 #include <gtk/gtk.h>
 #include <gio/gio.h>
@@ -25,7 +26,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
- // Version 1.0.0
+// Version 1.0.0
 
 typedef struct
 {
@@ -80,6 +81,19 @@ typedef struct
     int ok;
     char *error_message;
 } DownloadResult;
+
+static void ensure_wavedl_dirs(void)
+{
+    const char *home = g_get_home_dir();
+
+    char *base = g_build_filename(home, ".wavedl", NULL);
+    char *temp = g_build_filename(home, ".wavedl", "temp", NULL);
+
+    g_mkdir_with_parents(temp, 0755);
+
+    g_free(base);
+    g_free(temp);
+}
 
 /* ---------------- helpers ---------------- */
 
@@ -454,6 +468,7 @@ static void start_download(GtkButton *btn, gpointer data)
 static void activate(GtkApplication *app, gpointer data)
 {
     (void)data;
+    const char *version = WVDL_VERSION_STRING;
 
     GtkWidget *window;
     GtkWidget *main_box;
@@ -474,6 +489,8 @@ static void activate(GtkApplication *app, gpointer data)
     GtkWidget *options_box;
     GtkWidget *audio_check;
     GtkWidget *video_check;
+
+    GtkWidget *version_label;
 
     GtkWidget *progress_bar;
     GtkWidget *download_button;
@@ -554,10 +571,33 @@ static void activate(GtkApplication *app, gpointer data)
     gtk_box_append(GTK_BOX(middle_row), preview_area);
     gtk_box_append(GTK_BOX(middle_row), right_panel);
 
-    /* progress */
+    GtkWidget *progress_overlay = gtk_overlay_new();
+
     progress_bar = gtk_progress_bar_new();
     gtk_progress_bar_set_show_text(GTK_PROGRESS_BAR(progress_bar), TRUE);
-    gtk_box_append(GTK_BOX(main_box), progress_bar);
+
+    gtk_overlay_set_child(GTK_OVERLAY(progress_overlay), progress_bar);
+
+    version_label = gtk_label_new(NULL);
+
+    char version_markup[128];
+    snprintf(
+        version_markup,
+        sizeof(version_markup),
+        "<span size='x-small' foreground='#888888'>%s</span>",
+        WVDL_VERSION_STRING);
+
+    gtk_label_set_markup(GTK_LABEL(version_label), version_markup);
+
+    gtk_widget_set_halign(version_label, GTK_ALIGN_START);
+    gtk_widget_set_valign(version_label, GTK_ALIGN_CENTER);
+
+    gtk_widget_set_margin_start(version_label, 6);
+    gtk_widget_set_margin_bottom(version_label, 5);
+
+    gtk_overlay_add_overlay(GTK_OVERLAY(progress_overlay), version_label);
+
+    gtk_box_append(GTK_BOX(main_box), progress_overlay);
 
     /* download */
     download_button = gtk_button_new_with_label("Download");
@@ -590,6 +630,8 @@ static void activate(GtkApplication *app, gpointer data)
 
 int main(int argc, char **argv)
 {
+    ensure_wavedl_dirs();
+    
     argc = 1;
     argv[1] = NULL;
 
